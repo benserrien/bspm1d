@@ -1,7 +1,8 @@
-# plotting.R
+# bspm1d-plot.R
 # several 1-dimensional plots
 
 #' @include bspm1d-summarise.R
+#' @include bspm1d-bfttest.R
 #' @export
 setGeneric("bspm_plot", function(object) {
   standardGeneric("bspm_plot")
@@ -23,6 +24,9 @@ setMethod("bspm_plot", "bspm1dData", function(object) {
 #' @description
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
+#' 
+#' @importFrom ggplot2 aes
+#' 
 #' @return An aes() object.
 .bspm_build_aes1 <- function(object) {
   base_aes <- aes(
@@ -59,6 +63,9 @@ setMethod("bspm_plot", "bspm1dSummary", function(object) {
 #' @description
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
+#' 
+#' @importFrom ggplot2 aes
+#' 
 #' @return An aes() object.
 .bspm_build_aes2 <- function(object) {
   base_aes <- aes(
@@ -88,3 +95,27 @@ setMethod("bspm_plot", "bspm1dSummary", function(object) {
 }
 
 
+
+# -------------------------------------------------------------------------
+# plot hypothesis object --------------------------------------------------
+
+setMethod("bspm_plot", "bspm1dHypothesis", function(object) {
+  if (length(object@nullInterval) == 1) {
+    plotH0 <- function() geom_vline(xintercept = 0, lty = 1)
+  } else {
+    plotH0 <- function()
+      annotate("rect",
+               xmin = object@nullInterval[1],
+               xmax = object@nullInterval[2],
+               ymin = 0, ymax = Inf, alpha = 0.2, fill = "grey50")
+  }
+  ggplot() +
+    geom_function(fun = dcauchy,
+                  args = list(location = 0, scale = object@prior_rscale)) +
+    plotH0() +
+    xlim(-3, 3) +
+    ylim(c(0, NA)) +
+    theme_minimal() +
+    labs(x = expression(delta), y = "prior PDF",
+         title = "prior & null hypothesis")
+})
