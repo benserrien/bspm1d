@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "bspm1d"
+type: software
+authors:
+  - family-names: "Serrien"
+    given-names: "B."
+preferred-citation:
+  type: article
+  title: "Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference"
+  authors:
+    - family-names: "Serrien"
+      given-names: "B."
+    - family-names: "Goossens"
+      given-names: "M."
+    - family-names: "Baeyens"
+      given-names: "J. P."
+  journal: "International Biomechanics"
+  year: 2019
+  volume: 6
+  issue: "1"
+  start: 9
+  end: 18
+  doi: "10.1080/23335432.2019.1597643"
