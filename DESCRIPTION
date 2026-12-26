@@ -20,3 +20,4 @@ Collate:
     'bspm1d-init.R'
     'bspm1d-summarise.R'
     'bspm1d-plot.R'
+URL: https://benserrien.github.io/bspm1d/
