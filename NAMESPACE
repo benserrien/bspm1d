@@ -2,10 +2,22 @@
 
 S3method(print,bspm1dData)
 S3method(print,bspm1dSummary)
+export(bspm_bfttest)
 export(bspm_data)
+export(bspm_hyp)
 export(bspm_plot)
 export(bspm_summarise)
+exportClasses(bspm1dBFttest)
 exportClasses(bspm1dData)
+exportClasses(bspm1dHypothesis)
 exportClasses(bspm1dSummary)
 exportMethods(show)
+import(BayesFactor)
 import(dplyr)
+importFrom(assertthat,assert_that)
+importFrom(dplyr,mutate)
+importFrom(ggplot2,aes)
+importFrom(tidyr,
+  pivot_longer,
+  unnest
+)

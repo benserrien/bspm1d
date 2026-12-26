@@ -24,6 +24,9 @@ setMethod("bspm_plot", "bspm1dData", function(object) {
 #' @description
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
+#' 
+#' @importFrom ggplot2 aes
+#' 
 #' @return An aes() object.
 .bspm_build_aes1 <- function(object) {
   base_aes <- aes(
@@ -60,6 +63,9 @@ setMethod("bspm_plot", "bspm1dSummary", function(object) {
 #' @description
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
+#' 
+#' @importFrom ggplot2 aes
+#' 
 #' @return An aes() object.
 .bspm_build_aes2 <- function(object) {
   base_aes <- aes(

@@ -45,6 +45,9 @@ setClass(
 #' @param paired logical, must be TRUE when 2 paired observations per `id` are present (1 in each level of `group`)
 #' @param group optional vector that defines a grouping factor (2-levels)
 #'
+#' @importFrom dplyr mutate
+#' @importFrom tidyr pivot_longer unnest
+#' 
 #' @export
 bspm_data <- function(data, dimension, outcome,
                       id, paired = FALSE, group = NA_character_) {
