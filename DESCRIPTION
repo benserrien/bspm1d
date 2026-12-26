@@ -20,7 +20,8 @@ Imports:
     tidyr,
     purrr,
     tibble,
-    BayesFactor
+    BayesFactor,
+    assertthat
 LazyData: true
 Collate: 
     'bspm1d-bfttest.R'
