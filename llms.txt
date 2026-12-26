@@ -1,0 +1,56 @@
+# bspm1d
+
+Bayesian SPM for 1-dimensional data
+
+This R package accompanies the following paper and contains a set of R
+functions to replace the scripts that were in the online appendix of the
+paper. We received multiple requests over the years to make it available
+as an R package.
+
+Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical
+parametric mapping of biomechanical one-dimensional data with Bayesian
+inference. International Biomechanics, 6(1), 9–18.
+<https://doi.org/10.1080/23335432.2019.1597643>
+
+Please visit the package website for additional information: …. (coming
+soon)
+
+Install instructions: …. (coming soon)
+
+# Package index
+
+## All functions
+
+- [`bspm1dBFttest-class`](https://benserrien.github.io/bspm1d/reference/bspm1dBFttest-class.md)
+  : bspm1dBFttest
+- [`bspm1dData-class`](https://benserrien.github.io/bspm1d/reference/bspm1dData-class.md)
+  : bspm1dData
+- [`bspm1dHypothesis-class`](https://benserrien.github.io/bspm1d/reference/bspm1dHypothesis-class.md)
+  : bspm1dHypothesis
+- [`bspm1dSummary-class`](https://benserrien.github.io/bspm1d/reference/bspm1dSummary-class.md)
+  : bspm1dSummary
+- [`bspm_bfttest()`](https://benserrien.github.io/bspm1d/reference/bspm_bfttest.md)
+  : bspm_bfttest
+- [`bspm_data()`](https://benserrien.github.io/bspm1d/reference/bspm_data.md)
+  : bspm_data
+- [`bspm_hyp()`](https://benserrien.github.io/bspm1d/reference/bspm_hyp.md)
+  : bspm_hyp
+- [`bspm_summarise()`](https://benserrien.github.io/bspm1d/reference/bspm_summarise.md)
+  : bspm_summarise
+- [`.bspm_build_aes1()`](https://benserrien.github.io/bspm1d/reference/dot-bspm_build_aes1.md)
+  : .bspm_build_aes1
+- [`.bspm_build_aes2()`](https://benserrien.github.io/bspm1d/reference/dot-bspm_build_aes2.md)
+  : .bspm_build_aes2
+- [`.bspm_stat_fns()`](https://benserrien.github.io/bspm1d/reference/dot-bspm_stat_fns.md)
+  : .bspm_stat_fns
+- [`gait_symmetry`](https://benserrien.github.io/bspm1d/reference/gait_symmetry.md)
+  : Gait Symmetry dataset
+- [`plantar_arch_angle`](https://benserrien.github.io/bspm1d/reference/plantar_arch_angle.md)
+  : Plantar Arch Angle dataset
+
+# Articles
+
+### All vignettes
+
+- [Descriptive
+  statistics](https://benserrien.github.io/bspm1d/articles/descriptive-statistics.md):
