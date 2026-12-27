@@ -1,0 +1,23 @@
+---
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
+vignette: >
+  %\VignetteIndexEntry{Setting the prior}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+library(bspm1d)
+```
+
+
+
+
+```{r}
+hyp <- bspm_hyp(prior_rscale = 1, nullInterval = c(-0.5, 0.5))
+bspm_plot(hyp)
+```
+

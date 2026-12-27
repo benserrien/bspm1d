@@ -3,6 +3,7 @@
 
 #' @include bspm1d-summarise.R
 #' @include bspm1d-bfttest.R
+#' @import ggplot2
 #' @export
 setGeneric("bspm_plot", function(object) {
   standardGeneric("bspm_plot")
