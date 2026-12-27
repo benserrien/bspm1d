@@ -18,6 +18,7 @@ import(ggplot2)
 importFrom(assertthat,assert_that)
 importFrom(dplyr,mutate)
 importFrom(magrittr,"%>%")
+importFrom(purrr,map)
 importFrom(tidyr,
   pivot_longer,
   unnest

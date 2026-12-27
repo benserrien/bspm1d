@@ -1,0 +1,51 @@
+---
+title: "Descriptive statistics"
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
+vignette: >
+  %\VignetteIndexEntry{Descriptive statistics}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+library(bspm1d)
+```
+
+
+
+```{r}
+# import the 3 built-in datasets
+data("simulated_two_local_max")
+data("gait_symmetry")
+data("plantar_arch_angle")
+```
+
+We will first demonstrate the functions with the dataset `simulated_two_local_max`. This dataset contains 12 simulated 1-dimensional curves (101 data points per curve). The first 6 rows are just white noise while the second 6 rows contain white noise plus two gaussian bursts at positions 25 and 75. Printing the object to the console reveals it is a nested tibble containing 3 columns: `rep` (replicate identifier: 1-12), `group` (grouping factor: 1-2) and `simulated_data` (tibbles of size 1 $\times$ 101).
+
+```{r}
+print(simulated_two_local_max)
+```
+
+The 1-dimensional data are nested inside the inner tibbles. 
+You can use the function `bspm_data()` to convert the nested tibble into the required format.
+
+```{r}
+
+# declare a vector called time as the dimension
+time <- 0:100
+
+# convert to required format
+bspm_simdata <- bspm_data(
+    data      = simulated_two_local_max, 
+    dimension =  time, 
+    outcome   = "simulated_data", 
+    id        = "rep", 
+    paired    = FALSE, 
+    group     = "group"
+)
+
+bspm_plot(bspm_simdata)
+```
