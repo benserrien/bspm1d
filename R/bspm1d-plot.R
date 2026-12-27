@@ -4,6 +4,7 @@
 #' @include bspm1d-summarise.R
 #' @include bspm1d-bfttest.R
 #' @import ggplot2
+#' @importFrom magrittr %>%
 #' @export
 setGeneric("bspm_plot", function(object) {
   standardGeneric("bspm_plot")
@@ -25,8 +26,6 @@ setMethod("bspm_plot", "bspm1dData", function(object) {
 #' @description
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
-#' 
-#' @importFrom ggplot2 aes
 #' 
 #' @return An aes() object.
 .bspm_build_aes1 <- function(object) {
@@ -65,25 +64,25 @@ setMethod("bspm_plot", "bspm1dSummary", function(object) {
 #' Internal helper: builds the ggplot aes(), optionally adding color/fill
 #' when a grouping factor is supplied.
 #' 
-#' @importFrom ggplot2 aes
-#' 
 #' @return An aes() object.
 .bspm_build_aes2 <- function(object) {
   base_aes <- aes(
     x     = .data[[object@dimname]],
     y     = .data[[paste0(object@outcome,"_m")]],
-    ymin  = switch(object@stats,
-                   "mean, sd" = .data[[paste0(object@outcome,"_m")]] -
+    ymin  = switch(
+      object@stats,
+      "mean, sd" = .data[[paste0(object@outcome,"_m")]] -
                      .data[[paste0(object@outcome,"_sd")]],
-                   "mean, se" = .data[[paste0(object@outcome,"_m")]] -
+      "mean, se" = .data[[paste0(object@outcome,"_m")]] -
                      .data[[paste0(object@outcome,"_se")]],
-                   "mean, ci" = .data[[paste0(object@outcome,"_cil")]]),
-    ymax  = switch(object@stats,
-                   "mean, sd" = .data[[paste0(object@outcome,"_m")]] +
+      "mean, ci" = .data[[paste0(object@outcome,"_cil")]]),
+    ymax  = switch(
+      object@stats,
+      "mean, sd" = .data[[paste0(object@outcome,"_m")]] +
                      .data[[paste0(object@outcome,"_sd")]],
-                   "mean, se" = .data[[paste0(object@outcome,"_m")]] +
+      "mean, se" = .data[[paste0(object@outcome,"_m")]] +
                      .data[[paste0(object@outcome,"_se")]],
-                   "mean, ci" = .data[[paste0(object@outcome,"_cil")]])
+      "mean, ci" = .data[[paste0(object@outcome,"_ciu")]])
   )
   if (!is.na(object@group)) {
     base_aes <- modifyList(base_aes, aes(
