@@ -1,16 +1,19 @@
 Package: bspm1d
-Title: Statistical Parametric Mapping for 1D Data with Bayesian Inference
+Title: Statistical Parametric Mapping for 1D Data with Bayesian Inference.
 Version: 0.0.0.9000
 Authors@R: 
     person("Ben", "Serrien", , "ben.serrien@gmail.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Description: Statistical Parametric Mapping for 1D Data with Bayesian Inference.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
     knitr,
-    rmarkdown
-VignetteBuilder: knitr
+    rmarkdown,
+    quarto
+VignetteBuilder:
+    quarto
+SystemRequirements: Quarto command line tool (https://github.com/quarto-dev/quarto-cli).
 Config/roxygen2/version: 8.1.2
 Depends: 
     R (>= 3.5)
