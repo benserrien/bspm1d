@@ -48,6 +48,9 @@ bspm_simdata <- bspm_data(
     group     = "group"
 )
 
+# print the converted data to the console
+print(bspm_simdata)
+
 # plot raw 1-dimensional data
 bspm_plot(bspm_simdata)
 ```

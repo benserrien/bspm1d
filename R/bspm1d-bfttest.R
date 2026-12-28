@@ -84,16 +84,80 @@ setClass(
 #' @param bspm1dData S4 object of class bspm1dData as created with `bspm_data`
 #' @param bspm1dHypothesis S4 object of class bspm1dHypothesis as created with `bspm_hyp`
 #'
-#' @import BayesFactor
+#' @importFrom dplyr mutate select
+#' @importFrom tidyr nest
+#' @importFrom purrr map map_dbl
+#' @importFrom BayesFactor extractBF ttestBF
 #'
 #' @references Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference. International Biomechanics, vol. 6 (1), 9-18
 #'
 #' @export
 bspm_bfttest <- function(bspm1dData, bspm1dHypothesis) {
   stopifnot(
-    "bspm1dData should be an S4 object"          = isS4(bspm1dData),
-    "bspm1dData should be of class 'bspm1dData'" = "bspm1dData" %in% class(bspm1dData)
+    "bspm1dData should be an S4 object"                      = isS4(bspm1dData),
+    "bspm1dData should be of class 'bspm1dData'"             = methods::is(bspm1dData, "bspm1dData"),
+    "bspm1dHypothesis should be an S4 object"                = isS4(bspm1dHypothesis),
+    "bspm1dHypothesis should be of class 'bspm1dHypothesis'" = methods::is(bspm1dHypothesis, "bspm1dHypothesis")
   )
+
+  data    <- bspm1dData@data
+  dimname <- bspm1dData@dimname
+  outcome <- bspm1dData@outcome
+  paired  <- bspm1dData@paired
+  group   <- bspm1dData@group
+
+  # point-null is stored as 0, ttestBF expects NULL in that case
+  rscale   <- bspm1dHypothesis@prior_rscale
+  interval <- if (length(bspm1dHypothesis@nullInterval) == 2) {
+    bspm1dHypothesis@nullInterval
+  }
+
+  # identify type of t-test to be performed
+  if (is.na(group)) {
+    stop("one-sample t-test not yet implemented")
+  }
+
+  group_levels <- levels(droplevels(factor(bspm1dData@data[[group]])))
+  stopifnot("group should have exactly 2 levels" = length(group_levels) == 2)
+
+  # t-test at a single point of the 1-dimensional domain
+  ttest_point <- function(d) {
+    d1 <- d[d[[group]] == group_levels[1], ]
+    d2 <- d[d[[group]] == group_levels[2], ]
+
+    if (paired) {
+      # match the second group to the first one by id
+      stopifnot(
+        "paired data need the same ids in both groups" =
+          nrow(d1) == nrow(d2) && setequal(d1[[id]], d2[[id]]) &&
+          !anyDuplicated(d1[[id]])
+      )
+      d2 <- d2[match(d1[[id]], d2[[id]]), ]
+    }
+
+    # as.numeric() drops units, if any
+    ttestBF(x = as.numeric(d1[[outcome]]), y = as.numeric(d2[[outcome]]),
+            paired = paired, rscale = rscale, nullInterval = interval)
+  }
+
+  # Bayes factor of alternative versus null hypothesis
+  get_bf10 <- function(bf) {
+    values <- extractBF(bf)$bf
+    if (is.null(interval)) {
+      values[1]
+    } else {
+      # ttestBF returns (inside interval, outside interval)
+      values[2] / values[1]
+    }
+  }
+
+  ttest <- bspm1dData@data %>%
+    nest(.by = all_of(dimname)) %>%
+    mutate(
+      bf   = map(data, ttest_point),
+      BF10 = map_dbl(bf, get_bf10)
+    ) %>%
+    select(-c(bf, data))
 
   new("bspm1dBFttest", ttest = ttest,
       dimname = dimname, outcome = outcome,
