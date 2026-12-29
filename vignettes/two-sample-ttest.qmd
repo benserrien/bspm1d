@@ -31,16 +31,16 @@ bspm_simdata <- bspm_data(
 ```
 
 Next we specify the prior distribution for the Bayesian t-test and the hypothesis. 
-In this case, we will use a Cauchy distribution with a scale parameter of 0.707, which is a common choice for the prior in Bayesian t-tests.
+In this example, we will use a Cauchy distribution with a scale parameter of 0.707, which is a common choice for the prior in Bayesian t-tests.
 We will use a classical point-null hypothesis, which states that the means of the two groups are exactly equal.
 
 ```{r}
 pr_hyp <- bspm_hyp(prior_rscale = sqrt(2)/2)
 ```
 
-
+The function `bspm_bfttest()` performs the Bayesian t-test on the data and returns an object of class `bspm1d_BFttest`.
 
 ```{r}
-
-bspm_bfttest(bspm_simdata, pr_hyp)
+simdata_ttest <- bspm_bfttest(bspm_simdata, pr_hyp)
+plot(simdata_ttest@ttest, type = "l")
 ```

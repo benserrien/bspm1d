@@ -81,8 +81,8 @@ setClass(
 #' @description
 #' This function calculates a Bayes-Factor version of the SPM{t}-test for 1-dimensional data (two-sample or paired sample t-test) as described in Serrien et al. (2019).
 #'
-#' @param bspm1dData S4 object of class bspm1dData as created with `bspm_data`
-#' @param bspm1dHypothesis S4 object of class bspm1dHypothesis as created with `bspm_hyp`
+#' @param bspm1dData S4 object of class `bspm1dData` as created with `bspm_data`
+#' @param bspm1dHypothesis S4 object of class `bspm1dHypothesis` as created with `bspm_hyp`
 #'
 #' @importFrom dplyr mutate select
 #' @importFrom tidyr nest
