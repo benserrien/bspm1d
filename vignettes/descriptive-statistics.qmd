@@ -114,7 +114,7 @@ bspm_simdata |>
   bspm_summarise(err = "ci", level = .95) |>
   bspm_plot() +
   theme_minimal() +
-  labs(x = "Time (%)", y = "Mean +/- 95% CI",
+  labs(y = "Mean +/- 95% CI",
   title = "Simulated data with two local maxima")
 ```
 
@@ -131,6 +131,8 @@ Use the help function `?plantar_arch_angle` to see the description of the datase
 ```{r}
 print(plantar_arch_angle)
 
+time <- 0:100
+
 plantar_arch_angle |>
   tidyr::pivot_longer(cols = c("condition 1", "condition 2"), names_to = "condition", values_to = "arch_angle") |>
   bspm_data(
@@ -143,7 +145,7 @@ plantar_arch_angle |>
   bspm_plot() +
   geom_hline(yintercept = 0, lty = 2) +
   theme_minimal() +
-  labs(x = "Time (%)", y = "Arch angle (°)",
+  labs(x = "Time (%)", y = "Arch angle (°)", 
   title = "Plantar arch angle data (paired)")
 ```
 
@@ -153,6 +155,8 @@ Use the help function `?gait_symmetry` to see the description of the dataset.
 
 ```{r}
 print(gait_symmetry)
+
+time <- 0:100
 
 gait_symmetry |>
   tidyr::pivot_longer(cols = c("right_leg", "left_leg"), names_to = "leg", values_to = "knee_angle") |>
