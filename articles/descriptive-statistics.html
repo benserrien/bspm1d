@@ -14,7 +14,10 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Descriptive statistics">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="descriptive-statistics_files/libs/quarto-html/popper.min.js"></script><script src="descriptive-statistics_files/libs/quarto-html/tippy.umd.min.js"></script><link href="descriptive-statistics_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="descriptive-statistics_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Descriptive statistics">
+<meta property="og:image" content="https://benserrien.github.io/bspm1d/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -39,6 +42,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/descriptive-statistics.html">Descriptive statistics</a></li>
     <li><a class="dropdown-item" href="../articles/setting-the-prior.html">Setting the prior</a></li>
+    <li><a class="dropdown-item" href="../articles/two-sample-ttest.html">Two-sample t-test</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -52,63 +56,429 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Descriptive statistics</h1>
-            
-      
 
-      <div class="d-none name"><code>descriptive-statistics.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>This vignette describes how to calculate basic descriptive statistics
-of the 1-dimensional data.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#suppressPackageStartupMessages(library(tidyverse))</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://benserrien.github.io/bspm1d/">bspm1d</a></span><span class="op">)</span></span>
+
+
+
+
+
+    <p>This vignette shows how to use the <code>bspm1d</code> package to compute descriptive statistics for 1-dimensional data. The package contains three built-in datasets that can be used to demonstrate the functions.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://benserrien.github.io/bspm1d/">bspm1d</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># import the 3 built-in datasets</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"simulated_two_local_max"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"gait_symmetry"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"plantar_arch_angle"</span><span class="op">)</span></span></code></pre></div>
-<p>We will first demonstrate the functions with the dataset
-<code>simulated_two_local_max</code>. This dataset contains 12 simulated
-1-dimensional curves (101 data points per curve). The first 6 rows are
-just white noise while the second 6 rows contain white noise plus two
-gaussian bursts at positions 25 and 75. Printing the object to the
-console reveals it is a nested tibble containing 3 columns:
-<code>ID</code> (subject identifier: 1-12), <code>group</code> (grouping
-factor: 1-2) and <code>Y</code> (tibbles of size 101
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>
-2).</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#print(simulated_two_local_max)</span></span></code></pre></div>
-<p>The 1-dimensional data are nested inside the inner tibbles. Printing
-the first 10 rows shows they contain two columns: <code>time</code>
-(normalized to 0-100%) and <code>Y</code> (the outcome variable).</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#print(simulated_two_local_max$Y[[1]])</span></span></code></pre></div>
-<p>How the user wishes to store the data (<code>matrix</code>,
-<code>data.frame</code>, (nested) <code>tibbles</code>, …) is not
-important. What matters is that the functions in the package require the
-data be in long format. Below we demonstrate how to do that for nested
-tibbles.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#data_long &lt;- simulated_two_local_max %&gt;%</span></span>
-<span>  <span class="co">#unnest(Y)</span></span>
-<span></span>
-<span><span class="co"># print the first rows</span></span>
-<span><span class="co">#print(data_long)</span></span></code></pre></div>
-  </main>
 </div>
-
+<section class="level2"><h2 id="raw-1-dimensional-data">Raw 1-dimensional data<a class="anchor" aria-label="anchor" href="#raw-1-dimensional-data"></a>
+</h2>
+<p>We will first demonstrate the functions with the dataset <code>simulated_two_local_max</code>. This dataset contains 12 simulated 1-dimensional curves (101 data points per curve). The first 6 rows are just white noise while the second 6 rows contain white noise plus two gaussian bursts at positions 25 and 75. Printing the object to the console reveals it is a nested tibble containing 3 columns: <code>rep</code> (replicate identifier: 1-12), <code>group</code> (grouping factor: 1-2) and <code>simulated_data</code> (tibbles of size 1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> 101).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">simulated_two_local_max</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 12 × 3
+   rep    group   simulated_data
+   &lt;chr&gt;  &lt;chr&gt;   &lt;list&gt;
+ 1 REP_01 group 1 &lt;tibble [1 × 101]&gt;
+ 2 REP_02 group 1 &lt;tibble [1 × 101]&gt;
+ 3 REP_03 group 1 &lt;tibble [1 × 101]&gt;
+ 4 REP_04 group 1 &lt;tibble [1 × 101]&gt;
+ 5 REP_05 group 1 &lt;tibble [1 × 101]&gt;
+ 6 REP_06 group 1 &lt;tibble [1 × 101]&gt;
+ 7 REP_07 group 2 &lt;tibble [1 × 101]&gt;
+ 8 REP_08 group 2 &lt;tibble [1 × 101]&gt;
+ 9 REP_09 group 2 &lt;tibble [1 × 101]&gt;
+10 REP_10 group 2 &lt;tibble [1 × 101]&gt;
+11 REP_11 group 2 &lt;tibble [1 × 101]&gt;
+12 REP_12 group 2 &lt;tibble [1 × 101]&gt;</code></pre>
+</div>
+</div>
+<p>The 1-dimensional data are nested inside the inner tibbles. You can use the function <code><a href="../reference/bspm_data.html">bspm_data()</a></code> to convert the nested tibble into the required format. Note that the nested structure is required as input. The function <code>bspm_plot()</code> can then be used to visualize the raw data.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># declare a vector called time as the dimension</span></span>
+<span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fl">0</span><span class="op">:</span><span class="fl">100</span></span>
+<span></span>
+<span><span class="co"># convert to required format</span></span>
+<span><span class="va">bspm_simdata</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bspm_data.html">bspm_data</a></span><span class="op">(</span></span>
+<span>    data      <span class="op">=</span> <span class="va">simulated_two_local_max</span>, </span>
+<span>    dimension <span class="op">=</span>  <span class="va">time</span>, </span>
+<span>    outcome   <span class="op">=</span> <span class="st">"simulated_data"</span>, </span>
+<span>    id        <span class="op">=</span> <span class="st">"rep"</span>, </span>
+<span>    paired    <span class="op">=</span> <span class="cn">FALSE</span>, </span>
+<span>    group     <span class="op">=</span> <span class="st">"group"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># print the converted data to the console</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bspm_simdata</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>################## bspm1dData object ##################
+time: 0, 1, 2, 3, 4, 5, .... [length: 101, units: NA]
+groups: K = 2 (paired: FALSE)
+observations:
+# A tibble: 2 × 2
+  group       N
+  &lt;chr&gt;   &lt;int&gt;
+1 group 1     6
+2 group 2     6
+#######################################################</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># plot raw 1-dimensional data</span></span>
+<span><span class="fu">bspm_plot</span><span class="op">(</span><span class="va">bspm_simdata</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-3-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The output of <code>bspm_plot()</code> is a ggplot object that can be further modified using the <code>ggplot2</code> package, for example:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="fu">bspm_plot</span><span class="op">(</span><span class="va">bspm_simdata</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (%)"</span>, y <span class="op">=</span> <span class="st">"simulated data"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Simulated data with two local maxima"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    legend.position <span class="op">=</span> <span class="st">"bottom"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-4-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The argument <code>dimension</code> can also be an object of class <code>units</code> from the <code>units</code> package. For example, if the dimension is time in absolute units, it can be declared as a vector of class <code>units</code> with the unit “seconds”. The following code shows how to do this.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-quantities.github.io/units/" class="external-link">units</a></span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>udunits database from /usr/share/xml/udunits/udunits2.xml</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># declare a vector called time as the dimension</span></span>
+<span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-quantities.github.io/units/reference/units.html" class="external-link">set_units</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">100</span>, <span class="st">"seconds"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># convert to required format</span></span>
+<span><span class="va">bspm_simdata</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bspm_data.html">bspm_data</a></span><span class="op">(</span></span>
+<span>    data      <span class="op">=</span> <span class="va">simulated_two_local_max</span>, </span>
+<span>    dimension <span class="op">=</span>  <span class="va">time</span>, </span>
+<span>    outcome   <span class="op">=</span> <span class="st">"simulated_data"</span>, </span>
+<span>    id        <span class="op">=</span> <span class="st">"rep"</span>, </span>
+<span>    paired    <span class="op">=</span> <span class="cn">FALSE</span>, </span>
+<span>    group     <span class="op">=</span> <span class="st">"group"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># plot raw 1-dimensional data</span></span>
+<span><span class="fu">bspm_plot</span><span class="op">(</span><span class="va">bspm_simdata</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-5-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section class="level2"><h2 id="summary-statistics">Summary statistics<a class="anchor" aria-label="anchor" href="#summary-statistics"></a>
+</h2>
+<p>The function <code><a href="../reference/bspm_summarise.html">bspm_summarise()</a></code> can be used to compute summary statistics for the 1-dimensional data. The <code>err</code> argument can be used to specify the type of error to compute. For example, <code>"sd"</code> for standard deviation, <code>"se"</code> for standard error, or <code>"ci"</code> for confidence interval. The function <code>bspm_plot()</code> can then be used to visualize the summary statistics. The pipe operator can be used to chain the two functions together.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># mean +/- SD:</span></span>
+<span><span class="va">bspm_simdata_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bspm_summarise.html">bspm_summarise</a></span><span class="op">(</span><span class="va">bspm_simdata</span>, err <span class="op">=</span> <span class="st">"sd"</span><span class="op">)</span></span>
+<span><span class="fu">bspm_plot</span><span class="op">(</span><span class="va">bspm_simdata_summary</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-6-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># mean +/- SE (without saving the summary data):</span></span>
+<span><span class="va">bspm_simdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/bspm_summarise.html">bspm_summarise</a></span><span class="op">(</span>err <span class="op">=</span> <span class="st">"se"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">bspm_plot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-6-2.png" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># mean +/- 95% CI:</span></span>
+<span><span class="va">bspm_simdata</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/bspm_summarise.html">bspm_summarise</a></span><span class="op">(</span>err <span class="op">=</span> <span class="st">"ci"</span>, level <span class="op">=</span> <span class="fl">.95</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">bspm_plot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Mean +/- 95% CI"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Simulated data with two local maxima"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-6-3.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section class="level2"><h2 id="other-datasets">Other datasets<a class="anchor" aria-label="anchor" href="#other-datasets"></a>
+</h2>
+<p>The other two datasets are shown below. Both datasets contain paired 1-dimensional data in wide format and need to be converted to long format before they can be passed to the <code><a href="../reference/bspm_data.html">bspm_data()</a></code> function. The <code>tidyr</code> package can be used to convert the data from wide to long format.</p>
+<section class="level3"><h3 id="plantar-arch-angle-data-paired-data-in-two-conditions">Plantar arch angle data (paired data in two conditions)<a class="anchor" aria-label="anchor" href="#plantar-arch-angle-data-paired-data-in-two-conditions"></a>
+</h3>
+<p>Use the help function <code><a href="../reference/plantar_arch_angle.html">?plantar_arch_angle</a></code> to see the description of the dataset.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">plantar_arch_angle</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 3
+   person  `condition 1`      `condition 2`
+   &lt;chr&gt;   &lt;list&gt;             &lt;list&gt;
+ 1 SUBJ_01 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 2 SUBJ_02 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 3 SUBJ_03 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 4 SUBJ_04 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 5 SUBJ_05 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 6 SUBJ_06 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 7 SUBJ_07 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 8 SUBJ_08 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 9 SUBJ_09 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+10 SUBJ_10 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fl">0</span><span class="op">:</span><span class="fl">100</span></span>
+<span></span>
+<span><span class="va">plantar_arch_angle</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"condition 1"</span>, <span class="st">"condition 2"</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"condition"</span>, values_to <span class="op">=</span> <span class="st">"arch_angle"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/bspm_data.html">bspm_data</a></span><span class="op">(</span></span>
+<span>    dimension <span class="op">=</span> <span class="va">time</span>,</span>
+<span>    outcome   <span class="op">=</span> <span class="st">"arch_angle"</span>,</span>
+<span>    id        <span class="op">=</span> <span class="st">"person"</span>,</span>
+<span>    group     <span class="op">=</span> <span class="st">"condition"</span>,</span>
+<span>    paired    <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">bspm_plot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (%)"</span>, y <span class="op">=</span> <span class="st">"Arch angle (°)"</span>, </span>
+<span>  title <span class="op">=</span> <span class="st">"Plantar arch angle data (paired)"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-7-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section class="level3"><h3 id="gait-symmetry-data-paired-data-of-two-legs">Gait symmetry data (paired data of two legs)<a class="anchor" aria-label="anchor" href="#gait-symmetry-data-paired-data-of-two-legs"></a>
+</h3>
+<p>Use the help function <code><a href="../reference/gait_symmetry.html">?gait_symmetry</a></code> to see the description of the dataset.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gait_symmetry</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 99 × 3
+   gait_cycle right_leg          left_leg
+        &lt;int&gt; &lt;list&gt;             &lt;list&gt;
+ 1          1 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 2          2 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 3          3 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 4          4 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 5          5 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 6          6 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 7          7 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 8          8 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+ 9          9 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+10         10 &lt;tibble [1 × 101]&gt; &lt;tibble [1 × 101]&gt;
+# ℹ 89 more rows</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fl">0</span><span class="op">:</span><span class="fl">100</span></span>
+<span></span>
+<span><span class="va">gait_symmetry</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"right_leg"</span>, <span class="st">"left_leg"</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"leg"</span>, values_to <span class="op">=</span> <span class="st">"knee_angle"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/bspm_data.html">bspm_data</a></span><span class="op">(</span></span>
+<span>    dimension <span class="op">=</span> <span class="va">time</span>,</span>
+<span>    outcome   <span class="op">=</span> <span class="st">"knee_angle"</span>,</span>
+<span>    id        <span class="op">=</span> <span class="st">"gait_cycle"</span>,</span>
+<span>    group     <span class="op">=</span> <span class="st">"leg"</span>,</span>
+<span>    paired    <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">bspm_plot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (%)"</span>, y <span class="op">=</span> <span class="st">"Knee angle (°)"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Gait symmetry data (paired)"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="descriptive-statistics_files/figure-html/unnamed-chunk-8-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
+</div>
 
 
     <footer><div class="pkgdown-footer-left">

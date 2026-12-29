@@ -14,11 +14,11 @@ bspm_bfttest(bspm1dData, bspm1dHypothesis)
 
 - bspm1dData:
 
-  S4 object of class bspm1dData as created with `bspm_data`
+  S4 object of class `bspm1dData` as created with `bspm_data`
 
 - bspm1dHypothesis:
 
-  S4 object of class bspm1dHypothesis as created with `bspm_hyp`
+  S4 object of class `bspm1dHypothesis` as created with `bspm_hyp`
 
 ## References
 
