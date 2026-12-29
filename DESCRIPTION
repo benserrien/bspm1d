@@ -10,7 +10,8 @@ Roxygen: list(markdown = TRUE)
 Suggests: 
     knitr,
     rmarkdown,
-    quarto
+    quarto,
+    units
 VignetteBuilder:
     quarto
 SystemRequirements: Quarto command line tool (https://github.com/quarto-dev/quarto-cli).

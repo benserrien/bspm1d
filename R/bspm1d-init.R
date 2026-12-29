@@ -47,6 +47,7 @@ setClass(
 #'
 #' @importFrom dplyr mutate
 #' @importFrom tidyr pivot_longer unnest
+#' @importFrom purrr map
 #' 
 #' @export
 bspm_data <- function(data, dimension, outcome,

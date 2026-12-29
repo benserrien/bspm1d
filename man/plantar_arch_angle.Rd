@@ -21,13 +21,13 @@ Plantar Arch Angle dataset
 %%  ~~ If necessary, more details than the __description__ above ~~
 }
 \source{
-%%  ~~ reference to a publication or URL from which the data were obtained ~~
+Caravaggi et al. (2010) Dynamics of longitudinal arch support in relation to walking speed: contribution of the plantar aponeurosis
+https://doi.org/10.1111/j.1469-7580.2010.01261.x
 }
 \references{
 %%  ~~ possibly secondary sources and usages ~~
 }
 \examples{
 data(plantar_arch_angle)
-## maybe str(plantar_arch_angle) ; plot(plantar_arch_angle) ...
 }
 \keyword{datasets}

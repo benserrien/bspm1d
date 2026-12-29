@@ -5,6 +5,11 @@ This R package accompanies the following paper and contains a set of R functions
 
 Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference. International Biomechanics, 6(1), 9–18. https://doi.org/10.1080/23335432.2019.1597643
 
-Please visit the package website for additional information: .... (coming soon)
+Please visit the [package website](https://benserrien.github.io/bspm1d/) for additional information (website under development).
 
-Install instructions: .... (coming soon)
+To install the package from GitHub, you can use the following command:
+
+```r
+# install.packages("pak")
+pak::install_github("benserrien/bspm1d")
+```
