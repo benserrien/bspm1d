@@ -1,8 +1,10 @@
-# bspm1d
+# bspm1d 
 
 Ben Serrien [![ORCID](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5542-997X)
 
 **Bayesian Statistical Parametric Mapping for 1-dimensional data**
+
+[![Project Status: WIP](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 
 This R package accompanies the following paper and contains a set of R functions to replace the scripts that were in the online appendix of the paper. We received multiple requests over the years to make it available as an R package.
 
@@ -10,7 +12,7 @@ Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mappi
 
 ## Documentation
 
-Please visit the [package website](https://benserrien.github.io/bspm1d/) for additional information (website under development).
+Please visit the [package website](https://benserrien.github.io/bspm1d/) for additional information (website and package still under development).
 
 ## Installation
 
