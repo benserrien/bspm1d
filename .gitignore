@@ -54,3 +54,6 @@ junk2ignore/*
 inst/doc
 logo/*
 docs
+
+/.quarto/
+**/*.quarto_ipynb
