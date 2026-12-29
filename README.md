@@ -1,10 +1,12 @@
 # bspm1d
 
-Bayesian SPM for 1-dimensional data
+Ben Serrien [![ORCID](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5542-997X)
+
+**Bayesian Statistical Parametric Mapping for 1-dimensional data**
 
 This R package accompanies the following paper and contains a set of R functions to replace the scripts that were in the online appendix of the paper. We received multiple requests over the years to make it available as an R package.
 
-Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference. *International Biomechanics*, 6(1), 9–18. [![DOI](https://img.shields.io/badge/DOI-10.1080/23335432.2019.1597643%2Fabcde-blue)](https://doi.org/10.1080/23335432.2019.1597643)
+Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference. *International Biomechanics*, 6(1), 9–18. [![DOI](https://img.shields.io/badge/DOI-10.1080%2F23335432.2019.1597643-blue)](https://doi.org/10.1080/23335432.2019.1597643)
 
 ## Documentation
 
