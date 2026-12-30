@@ -42,5 +42,10 @@ The function `bspm_bfttest()` performs the Bayesian t-test on the data and retur
 
 ```{r}
 simdata_ttest <- bspm_bfttest(bspm_simdata, pr_hyp)
-plot(simdata_ttest@ttest, type = "l")
+ggplot(simdata_ttest@ttest, aes(time, PH1)) +
+  geom_line() +
+  labs(title = "Posterior Probability of Alternative Hypothesis (PH1)",
+       x = "Time",
+       y = "PH1") +
+  theme_minimal()
 ```

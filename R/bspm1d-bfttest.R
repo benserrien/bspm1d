@@ -85,9 +85,10 @@ setClass(
 #' @param bspm1dHypothesis S4 object of class `bspm1dHypothesis` as created with `bspm_hyp`
 #'
 #' @importFrom dplyr mutate select
+#' @importFrom magrittr `%>%`
 #' @importFrom tidyr nest
-#' @importFrom purrr map map_dbl
-#' @importFrom BayesFactor extractBF ttestBF
+#' @importFrom purrr map map_dbl map2
+#' @importFrom BayesFactor extractBF ttestBF newPriorOdds as.BFprobability
 #'
 #' @references Serrien, B., Goossens, M., & Baeyens, J. P. (2019). Statistical parametric mapping of biomechanical one-dimensional data with Bayesian inference. International Biomechanics, vol. 6 (1), 9-18
 #'
@@ -155,7 +156,9 @@ bspm_bfttest <- function(bspm1dData, bspm1dHypothesis) {
     nest(.by = all_of(dimname)) %>%
     mutate(
       bf   = map(data, ttest_point),
-      BF10 = map_dbl(bf, get_bf10)
+      BF10 = map_dbl(bf, get_bf10),
+      PH0  = (1 + BF10)^-1,
+      PH1  = 1 - PH0
     ) %>%
     select(-c(bf, data))
 
