@@ -1,4 +1,4 @@
-# bspm1d 
+# bspm1d <img src="man/figures/logo.png" align="right" height="139" alt="bspm1d logo" />
 
 Ben Serrien [![ORCID](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5542-997X)
 
