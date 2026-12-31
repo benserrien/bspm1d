@@ -58,7 +58,8 @@ The default plot shows the posterior probability of the alternative
 hypothesis $`P(H_1|\text{data})`$ across the 1-dimensional domain. The
 user can however choose to make any graph he/she wants using the
 `ggplot2` package because all data are stored in the `bspm1d_BFttest`
-object.
+object. For example, we can plot the Bayes Factor $`BF_{10}`$ across the
+1-dimensional domain using the following code:
 
 ``` r
 
@@ -78,4 +79,11 @@ head(simdata_ttest@ttest)
 ``` r
 
 library(ggplot2)
+
+simdata_ttest@ttest |>
+  ggplot(aes(x = time, y = BF10, color = sig, group = 1)) +
+  geom_line() +
+  scale_y_log10()
 ```
+
+![](two-sample-ttest_files/figure-html/unnamed-chunk-4-1.png)
