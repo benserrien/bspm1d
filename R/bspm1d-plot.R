@@ -1,6 +1,7 @@
 # bspm1d-plot.R
 # several 1-dimensional plots
 
+#' @include bspm1d-init.R
 #' @include bspm1d-summarise.R
 #' @include bspm1d-bfttest.R
 #' @import ggplot2
@@ -118,4 +119,39 @@ setMethod("bspm_plot", "bspm1dHypothesis", function(object) {
     theme_minimal() +
     labs(x = expression(delta), y = "prior PDF",
          title = "prior & null hypothesis")
+})
+
+
+# -------------------------------------------------------------------------
+# plot ttest object -------------------------------------------------------
+
+setMethod("bspm_plot", "bspm1dBFttest", function(object) {
+  ttest <- object@ttest
+  x     <- object@dimname
+
+  # which hypothesis was FDR-controlled? (bspm_bfttest adds qH0 or qH1)
+  H   <- if ("qH0" %in% names(ttest)) "H0" else "H1"
+  sig <- ttest$sig
+
+  p <- ggplot(ttest, aes(x = .data[[x]], y = .data[["PH1"]])) +
+    geom_line() +
+    scale_y_continuous(limits = c(0, 1))
+
+  if (!any(sig)) return(p)
+
+  # critical posterior probability:
+  # H1: significant points lie at or above it, H0: at or below it
+  threshold <- if (H == "H1") min(ttest$PH1[sig]) else max(ttest$PH1[sig])
+
+  # NA outside the significant points splits the ribbon into separate clusters
+  ttest$ribbon_min <- ifelse(sig, threshold, NA_real_)
+  ttest$ribbon_max <- ifelse(sig, ttest$PH1, NA_real_)
+
+  p +
+    geom_ribbon(data = ttest,
+                aes(ymin = .data[["ribbon_min"]], ymax = .data[["ribbon_max"]]),
+                alpha = .2) +
+    # points keep isolated significant values visible
+    geom_point(data = ttest[sig, ], size = .8) +
+    geom_hline(yintercept = threshold, linetype = 2)
 })

@@ -4,12 +4,21 @@
 \alias{bspm_bfttest}
 \title{bspm_bfttest}
 \usage{
-bspm_bfttest(bspm1dData, bspm1dHypothesis)
+bspm_bfttest(
+  bspm1dData,
+  bspm1dHypothesis,
+  FDR_control = c("H0", "H1"),
+  FDR_alpha = 0.05
+)
 }
 \arguments{
-\item{bspm1dData}{S4 object of class \code{bspm1dData} as created with \code{bspm_data}}
+\item{bspm1dData}{S4 object of class \code{bspm1dData} as created with \code{bspm_data}. The type of t-test is derived from the \code{paired} slot of the \code{bspm1dData} object.}
 
 \item{bspm1dHypothesis}{S4 object of class \code{bspm1dHypothesis} as created with \code{bspm_hyp}}
+
+\item{FDR_control}{Which hypothesis to control the false discovery rate for. Either "H0" or "H1". Defaults to "H1".}
+
+\item{FDR_alpha}{The significance level for the false discovery rate control. Defaults to 0.05.}
 }
 \description{
 This function calculates a Bayes-Factor version of the SPM{t}-test for 1-dimensional data (two-sample or paired sample t-test) as described in Serrien et al. (2019).
