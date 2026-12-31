@@ -42,8 +42,40 @@ performs the Bayesian t-test on the data and returns an object of class
 
 ``` r
 
-simdata_ttest <- bspm_bfttest(bspm_simdata, pr_hyp)
-plot(simdata_ttest@ttest, type = "l")
+simdata_ttest <- bspm_bfttest(
+  bspm_simdata, pr_hyp, 
+  FDR_control = "H1", FDR_alpha = 0.05
+)
+bspm_plot(simdata_ttest)
 ```
 
+    Warning: Removed 94 rows containing missing values or values outside the scale range
+    (`geom_ribbon()`).
+
 ![](two-sample-ttest_files/figure-html/unnamed-chunk-3-1.png)
+
+The default plot shows the posterior probability of the alternative
+hypothesis $`P(H_1|\text{data})`$ across the 1-dimensional domain. The
+user can however choose to make any graph he/she wants using the
+`ggplot2` package because all data are stored in the `bspm1d_BFttest`
+object.
+
+``` r
+
+head(simdata_ttest@ttest)
+```
+
+    # A tibble: 6 × 6
+       time  BF10   PH0   PH1   qH1 sig
+      <int> <dbl> <dbl> <dbl> <dbl> <lgl>
+    1     0 0.543 0.648 0.352 0.412 FALSE
+    2     1 0.546 0.647 0.353 0.408 FALSE
+    3     2 0.542 0.649 0.351 0.415 FALSE
+    4     3 0.530 0.654 0.346 0.432 FALSE
+    5     4 0.514 0.660 0.340 0.438 FALSE
+    6     5 0.498 0.668 0.332 0.461 FALSE
+
+``` r
+
+library(ggplot2)
+```
