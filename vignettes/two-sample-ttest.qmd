@@ -41,11 +41,19 @@ pr_hyp <- bspm_hyp(prior_rscale = sqrt(2)/2)
 The function `bspm_bfttest()` performs the Bayesian t-test on the data and returns an object of class `bspm1d_BFttest`.
 
 ```{r}
-simdata_ttest <- bspm_bfttest(bspm_simdata, pr_hyp)
-ggplot(simdata_ttest@ttest, aes(time, PH1)) +
-  geom_line() +
-  labs(title = "Posterior Probability of Alternative Hypothesis (PH1)",
-       x = "Time",
-       y = "PH1") +
-  theme_minimal()
+simdata_ttest <- bspm_bfttest(
+  bspm_simdata, pr_hyp, 
+  FDR_control = "H1", FDR_alpha = 0.05
+)
+bspm_plot(simdata_ttest)
+```
+
+The default plot shows the posterior probability of the alternative hypothesis $P(H_1|\text{data})$ across the 1-dimensional domain.
+The user can however choose to make any graph he/she wants using the `ggplot2` package because all data are stored in the `bspm1d_BFttest` object.
+
+```{r}
+head(simdata_ttest@ttest)
+
+library(ggplot2)
+
 ```
